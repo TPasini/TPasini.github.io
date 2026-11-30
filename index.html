@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dr. Thomas Pasini · Radio astronomer, IRA–INAF Bologna</title>
+<title>Thomas Pasini · Radio astronomer &amp; data scientist, INAF Bologna</title>
 <meta name="description" content="Thomas Pasini is an astrophysicist at the Istituto di Radioastronomia (INAF) in Bologna. He studies AGN feedback, radio galaxies and diffuse non-thermal emission in galaxy groups and clusters with LOFAR, uGMRT and MeerKAT, and leads the MeerKAT Large Programme MAGPIE.">
 <meta name="author" content="Thomas Pasini">
 <meta name="google-site-verification" content="eMTjGA2SRjoTDevZsq_A9vxTRB_5B5wT7Z4U5D6UWNE">
@@ -224,7 +224,7 @@ footer{font-family:var(--f-mono); font-size:var(--s-xs); color:var(--muted); bor
 
 /* hero with figure */
 .hero-grid{display:flex; flex-direction:column; gap:clamp(28px,4vw,44px)}
-.hero-text{max-width:1000px}
+.hero-text{max-width:1100px}
 .hero-text .lede{max-width:72ch}
 .hero-text{display:flex; flex-direction:column; gap:22px; min-width:0}
 .fig{margin:0; display:flex; flex-direction:column; gap:10px; min-width:0}
@@ -245,6 +245,11 @@ footer{font-family:var(--f-mono); font-size:var(--s-xs); color:var(--muted); bor
 .intro-cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,3vw,40px)}
 .intro-cols p{font-size:1rem}
 @media (max-width: 900px){ .intro-cols{grid-template-columns:minmax(0,1fr)} }
+.highlights{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:6px}
+.hl{display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:12px; background:var(--panel); border:1px solid var(--panel-line); min-width:0}
+.hl-k{font-family:var(--f-mono); font-size:var(--s-xs); text-transform:uppercase; letter-spacing:.1em; color:var(--accent)}
+.hl p{font-size:.96rem; line-height:1.5}
+@media (max-width: 900px){ .highlights{grid-template-columns:minmax(0,1fr)} }
 /* research themes */
 .sechead{display:flex; flex-direction:column; gap:6px; margin-bottom:24px}
 .sechead h2{margin:0}
@@ -359,10 +364,15 @@ img{max-width:100%}
     <section id="about" class="hero" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div class="hero-text">
-          <p class="eyebrow">Radio astronomy · Galaxy groups &amp; clusters</p>
-          <h2 id="hero-title" class="hero-title">Radio galaxies, hot gas and old relativistic plasma in galaxy groups and clusters, seen at the <em>lowest radio frequencies</em>.</h2>
+          <p class="eyebrow">Radio astronomer · Data scientist · INAF Bologna</p>
+          <h2 id="hero-title" class="hero-title">I lead international teams that turn <em>huge radio datasets</em> into new science.</h2>
           <div class="prose lede">
-            <p>I am an astrophysicist at the Istituto di Radioastronomia (INAF) in Bologna, where I work in the ERC Consolidator project <a href="#ulu">ULU, The Ultra-Low Frequency Universe</a>. I study how the supermassive black holes in central galaxies interact with the hot gas around them, and what happens to the plasma they leave behind.</p>
+            <p>I am a radio astronomer and data scientist at the Istituto di Radioastronomia (INAF) in Bologna, in the ERC Consolidator project <a href="#ulu">ULU</a>. I build the pipelines that take terabyte-scale data from LOFAR and MeerKAT to science-ready images and catalogues of thousands of sources, and I use them to study how supermassive black holes shape galaxy groups and clusters.</p>
+          </div>
+          <div class="highlights">
+            <div class="hl"><span class="hl-k">Large-scale data</span><p>Calibration and analysis pipelines in Python for some of the largest datasets in astronomy, run in containerised workflows on computing clusters.</p></div>
+            <div class="hl"><span class="hl-k">Leadership</span><p>PI of <a href="#projects">MAGPIE</a>, a MeerKAT Large Programme awarded in 2026; co-lead of the radio work in X-GAP; member of the LOFAR, SKAO and eROSITA collaborations.</p></div>
+            <div class="hl"><span class="hl-k">Track record</span><p>First-author papers in A&amp;A, MNRAS and ApJ; PhD and postdoc at Universität Hamburg, now at INAF in an ERC-funded team.</p></div>
           </div>
         </div>
         <div class="hero-fig">
@@ -506,8 +516,8 @@ img{max-width:100%}
       <div class="projects">
         <article class="project">
           <div class="project-head"><h3>MAGPIE</h3><span class="pill">Principal Investigator</span></div>
-          <p>A MeerKAT Large Programme observing about 470 galaxy groups selected by eROSITA, in L-band and UHF. MAGPIE gives a statistical radio view of AGN feedback and non-thermal emission across the group population.</p>
-          <dl class="specs"><div><dt>Telescope</dt><dd>MeerKAT · L-band + UHF</dd></div><div><dt>Sample</dt><dd>~470 eROSITA groups</dd></div></dl>
+          <p>A MeerKAT Large Programme, awarded 132 hours in 2026, observing galaxy groups selected by eROSITA in L-band and UHF. MAGPIE gives a statistical radio view of AGN feedback and non-thermal emission across the group population.</p>
+          <dl class="specs"><div><dt>Telescope</dt><dd>MeerKAT · L-band + UHF</dd></div><div><dt>Time</dt><dd>132 h, awarded 2026</dd></div><div><dt>Sample</dt><dd>eROSITA-selected groups</dd></div></dl>
         </article>
         <article class="project">
           <div class="project-head"><h3>X-GAP</h3><span class="pill">Radio co-lead</span></div>
