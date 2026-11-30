@@ -264,7 +264,7 @@ footer{font-family:var(--f-mono); font-size:var(--s-xs); color:var(--muted); bor
 .figs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start}
 .fig.wide{grid-column:1 / -1}
 /* projects */
-.projects{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.projects{display:grid; grid-template-columns:minmax(0,1fr); gap:20px}
 .project{background:var(--panel); border:1px solid var(--panel-line); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:12px; min-width:0}
 .project-head{display:flex; flex-direction:column; align-items:flex-start; gap:8px}
 .project h3{font-size:1.35rem; letter-spacing:.04em}
@@ -296,6 +296,8 @@ footer{font-family:var(--f-mono); font-size:var(--s-xs); color:var(--muted); bor
 .ulu-links{font-family:var(--f-display); font-size:var(--s-sm)}
 .ulu-specs{margin:0; padding-top:0; border-top:0; align-self:start}
 .ulu-specs div{padding-block:8px; border-bottom:1px solid var(--rule)}
+.goals{margin:0; padding-left:1.2em; display:flex; flex-direction:column; gap:4px; font-size:1rem}
+.goals li::marker{color:var(--accent)}
 /* collaborations */
 .collabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
 .collab{display:flex; flex-direction:column; gap:6px; padding:20px; border-radius:14px; background:var(--panel); border:1px solid var(--panel-line); min-width:0}
@@ -371,7 +373,7 @@ img{max-width:100%}
           </div>
           <div class="highlights">
             <div class="hl"><span class="hl-k">Large-scale data</span><p>Calibration and analysis pipelines in Python for some of the largest datasets in astronomy, run in containerised workflows on computing clusters.</p></div>
-            <div class="hl"><span class="hl-k">Leadership</span><p>PI of <a href="#projects">MAGPIE</a>, a MeerKAT Large Programme awarded in 2026; co-lead of the radio work in X-GAP; member of the LOFAR, SKAO and eROSITA collaborations.</p></div>
+            <div class="hl"><span class="hl-k">Leadership</span><p>PI of <a href="#magpie">MAGPIE</a>, a MeerKAT Large Programme awarded in 2026; co-lead of the radio work in X-GAP; member of the LOFAR, SKAO and eROSITA collaborations.</p></div>
             <div class="hl"><span class="hl-k">Track record</span><p>First-author papers in A&amp;A, MNRAS and ApJ; PhD and postdoc at Universität Hamburg, now at INAF in an ERC-funded team.</p></div>
           </div>
         </div>
@@ -380,7 +382,7 @@ img{max-width:100%}
             <figure class="fig"><img src="assets/figures/ngc5903-meerkat-l.webp" width="1172" height="1171" alt="MeerKAT L-band radio image of the galaxy group NGC 5903: extended diffuse emission with a ring-like arc around the central galaxy and a compact double source to the south, with a 20 kpc scale bar." fetchpriority="high"></figure>
             <figure class="fig"><img src="assets/figures/ngc5903-optical-overlay.webp" width="880" height="880" alt="MeerKAT radio emission of NGC 5903 over an optical image, with labels for NGC 5903, the ring, the diffuse component, ESO 514-3 and NGC 5898."></figure>
           </div>
-          <p class="hero-cap">NGC 5903 with MeerKAT in L-band (left) and over an optical image (right). <a href="https://arxiv.org/abs/2610.36170" target="_blank" rel="noopener">Pasini et al. 2026, A&amp;A, accepted (arXiv:2610.36170)</a></p>
+          <p class="hero-cap">NGC 5903 with MeerKAT in L-band (left) and over an optical image (right). <a href="https://doi.org/10.1051/0004-6361/202662779" target="_blank" rel="noopener">Pasini et al. 2026, A&amp;A 715, A417</a></p>
         </div>
       </div>
       <div class="intro">
@@ -403,6 +405,28 @@ img{max-width:100%}
     <section id="projects" aria-labelledby="projects-h">
       <p class="eyebrow">Projects</p>
       <h2 id="projects-h">Projects</h2>
+      <article class="ulu feature" id="magpie">
+        <div class="ulu-text">
+          <div class="project-head"><h3>MAGPIE · a MeerKAT survey of eROSITA galaxy groups</h3><span class="pill">Principal Investigator · MeerKAT Large Programme</span></div>
+          <p>Galaxy groups host most galaxies and most radio-loud AGN in the nearby Universe, yet radio studies of AGN feedback in groups have so far relied on small, heterogeneous samples. MAGPIE observes a complete, X-ray-selected sample of 282 groups from the eROSITA all-sky survey with MeerKAT, in two bands, to measure AGN feedback and non-thermal emission across the whole group population.</p>
+          <p>The sample is defined only by physical cuts (mass, X-ray luminosity, redshift and declination) and includes every group inside these limits, so the radio statistics are free of selection biases on the sources themselves. The science goals are:</p>
+          <ul class="goals">
+            <li>how often central group galaxies host radio AGN, as a function of mass, X-ray luminosity and redshift;</li>
+            <li>the relation between X-ray and radio luminosity in groups, compared with clusters;</li>
+            <li>morphology and spectral index of the radio emission between UHF and L-band, to find remnant and diffuse sources;</li>
+            <li>polarisation and magnetic fields where calibration allows.</li>
+          </ul>
+          <p>A 2024 pilot on 16 nearby groups showed that even 12-minute snapshots per band reveal rings, arcs and filaments of old AGN plasma (<a href="https://doi.org/10.1051/0004-6361/202662779" target="_blank" rel="noopener">Pasini et al. 2026, A&amp;A 715, A417</a>, shown at the top of this page). MAGPIE extends this to the full sample.</p>
+        </div>
+        <dl class="specs ulu-specs">
+          <div><dt>Telescope</dt><dd>MeerKAT · UHF (816 MHz) + L-band (1284 MHz)</dd></div>
+          <div><dt>Time</dt><dd>132 h, Large Programme awarded in 2026 (MKT-26094)</dd></div>
+          <div><dt>Sample</dt><dd>282 eRASS1 groups: 267 new + the 2024 pilot</dd></div>
+          <div><dt>Selection</dt><dd>10<sup>13</sup>–10<sup>14</sup> M<sub>⊙</sub> · L<sub>X</sub> &gt; 10<sup>42</sup> erg/s · z &lt; 0.078 · Dec ≤ +20°</dd></div>
+          <div><dt>Depth</dt><dd>~12 min per group per band, every group in both bands</dd></div>
+          <div><dt>Status</dt><dd>Pilot observed and published; Large Programme observations submitted</dd></div>
+        </dl>
+      </article>
       <article class="ulu" id="ulu">
         <div class="ulu-text">
           <div class="project-head"><h3>ULU · The Ultra-Low Frequency Universe</h3><span class="pill">ERC Consolidator Grant · team member</span></div>
@@ -419,11 +443,6 @@ img{max-width:100%}
         </dl>
       </article>
       <div class="projects">
-        <article class="project">
-          <div class="project-head"><h3>MAGPIE</h3><span class="pill">Principal Investigator</span></div>
-          <p>A MeerKAT Large Programme, awarded 132 hours in 2026, observing galaxy groups selected by eROSITA in L-band and UHF. MAGPIE gives a statistical radio view of AGN feedback and non-thermal emission across the group population.</p>
-          <dl class="specs"><div><dt>Telescope</dt><dd>MeerKAT · L-band + UHF</dd></div><div><dt>Time</dt><dd>132 h, awarded 2026</dd></div><div><dt>Sample</dt><dd>eROSITA-selected groups</dd></div></dl>
-        </article>
         <article class="project">
           <div class="project-head"><h3>X-GAP</h3><span class="pill">Radio co-lead</span></div>
           <p>The XMM-Newton Group AGN Project, a statistically complete sample of 49 galaxy groups. I co-lead the radio side, with LOFAR (LBA and HBA) and uGMRT observations (<a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A..94P/abstract" target="_blank" rel="noopener">A1213</a>; <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...710A...1S/abstract" target="_blank" rel="noopener">uGMRT I</a>).</p>
@@ -509,7 +528,7 @@ img{max-width:100%}
           <div class="theme-meta"><span class="band">LOFAR LBA · uGMRT · X-GAP · SKA</span><span class="cites">4 citations</span></div>
           <h3>Galaxy groups below 100 MHz</h3>
           <p>Most radio-loud AGN in the nearby Universe live in galaxy groups, yet the non-thermal emission of groups is still poorly explored: their radio sources are fainter, and their oldest plasma is visible mainly at the lowest frequencies. I study how AGN outbursts and their remnant plasma interact with the group gas, and whether mild re-acceleration can keep old electrons shining.</p>
-          <p>In Abell 1213, for example, LOFAR at 54 MHz and the uGMRT trace a ~500 kpc tail from a past outburst whose spectrum points to mild re-acceleration (<a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A..94P/abstract" target="_blank" rel="noopener">Pasini et al. 2025</a>); with MeerKAT, groups such as NGC 5903 reveal ring-like and diffuse non-thermal structures around the central galaxy (<a href="https://arxiv.org/abs/2610.36170" target="_blank" rel="noopener">2026, accepted</a>). I reviewed the field and its prospects with the SKA in a chapter of the SKA science book (<a href="https://ui.adsabs.harvard.edu/abs/2026aask.bookE.130P/abstract" target="_blank" rel="noopener">Pasini et al. 2026</a>).</p>
+          <p>In Abell 1213, for example, LOFAR at 54 MHz and the uGMRT trace a ~500 kpc tail from a past outburst whose spectrum points to mild re-acceleration (<a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A..94P/abstract" target="_blank" rel="noopener">Pasini et al. 2025</a>); with MeerKAT, groups such as NGC 5903 reveal ring-like and diffuse non-thermal structures around the central galaxy (<a href="https://doi.org/10.1051/0004-6361/202662779" target="_blank" rel="noopener">Pasini et al. 2026</a>). I reviewed the field and its prospects with the SKA in a chapter of the SKA science book (<a href="https://ui.adsabs.harvard.edu/abs/2026aask.bookE.130P/abstract" target="_blank" rel="noopener">Pasini et al. 2026</a>).</p>
         </div>
         <div class="figs">
           <figure class="fig">
