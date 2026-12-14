@@ -393,6 +393,24 @@ body.is-article-visible #main{display:block}
   #header .logo{width:6rem; height:6rem}
   #footer .fine span{white-space:normal}
 }
+
+/* CV blocks */
+.cv-stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid rgba(255,255,255,.14); border-bottom:1px solid rgba(255,255,255,.14); margin-bottom:2.2rem}
+.cv-stats div{padding:14px 14px 14px 0; display:flex; flex-direction:column; gap:2px; min-width:0}
+.cv-stats div + div{padding-left:14px; border-left:1px solid rgba(255,255,255,.14)}
+.cv-stats b{font-family:var(--f-display); font-weight:600; font-size:1.3rem; color:#fff; line-height:1.2}
+.cv-stats span{font-size:.86rem; color:var(--muted)}
+#main .sub-h{font-family:var(--f-display); text-transform:uppercase; letter-spacing:.16rem; font-size:.86rem; font-weight:600; color:var(--accent); margin:2.2rem 0 .9rem}
+.cv-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.cv-list li{display:grid; grid-template-columns:4.5rem minmax(0,1fr); gap:12px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:.98rem}
+.cv-list .when{font-family:var(--f-mono); font-size:.84rem; color:var(--muted); padding-top:2px}
+.cv-list.plain li{display:block; padding:7px 0 7px 16px; position:relative}
+.cv-list.plain li::before{content:""; position:absolute; left:0; top:1.05em; width:7px; height:1px; background:var(--accent)}
+.cv-list b{color:#fff; font-weight:600}
+.cv-note{color:var(--muted); font-size:.98rem; margin-top:.9rem; max-width:70ch}
+.cv-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px}
+.cv-grid section{min-width:0}
+@media (max-width: 760px){ .cv-grid{grid-template-columns:minmax(0,1fr)} .cv-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .cv-stats div:nth-child(3){padding-left:0; border-left:0} .cv-stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)} }
 </style>
 </head>
 <body>
@@ -414,7 +432,7 @@ body.is-article-visible #main{display:block}
         <li><a href="#projects">Projects</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
-        <li><a href="#career">Career</a></li>
+        <li><a href="#career">Career &amp; CV</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -518,9 +536,9 @@ body.is-article-visible #main{display:block}
 
       <h3 class="sub-h" id="collaborations">Collaborations I belong to</h3>
       <div class="collabs">
-        <div class="collab"><span class="collab-name">LOFAR</span><span class="collab-tag">Survey Key Science Project</span><p>Member of the LOFAR Survey Key Science Project, contributing to the LoTSS (144 MHz) and LoLSS (54 MHz) sky surveys.</p></div>
+        <div class="collab"><span class="collab-name">LOFAR</span><span class="collab-tag">Surveys Key Science Project</span><p>Member of the LOFAR Surveys Key Science Project and of the LOFAR2.0 LBA commissioning team, contributing to the LoTSS (144 MHz) and LoLSS (54 MHz) sky surveys.</p></div>
         <div class="collab"><span class="collab-name">SKAO</span><span class="collab-tag">SKA Observatory</span><p>Part of the SKA science community; author of the chapter on AGN feedback in galaxy groups in the SKA science book.</p></div>
-        <div class="collab"><span class="collab-name">eROSITA</span><span class="collab-tag">X-ray survey</span><p>Member of the eROSITA collaboration, leading radio studies of the clusters and groups in eFEDS.</p></div>
+        <div class="collab"><span class="collab-name">eROSITA</span><span class="collab-tag">X-ray survey</span><p>Member of the eROSITA Clusters Working Group, leading radio studies of the clusters and groups in eFEDS.</p></div>
         <div class="collab"><span class="collab-name">X-GAP</span><span class="collab-tag">XMM-Newton Group AGN Project</span><p>Co-lead of the radio follow-up of 49 galaxy groups with LOFAR and the uGMRT.</p></div>
       </div>
       <a class="back" href="#">← Back</a>
@@ -775,23 +793,92 @@ body.is-article-visible #main{display:block}
       <button class="close" type="button" aria-label="Close"></button>
     </article>
     <article id="career" aria-labelledby="career-title">
-      <h2 class="major" id="career-title">Career &amp; education</h2>
+      <h2 class="major" id="career-title">Career &amp; CV</h2>
 
+      <div class="cv-stats">
+        <div><b>8</b><span>invited talks</span></div>
+        <div><b>15+</b><span>contributed talks</span></div>
+        <div><b>PI</b><span>MeerKAT Large Programme</span></div>
+        <div><b>Magna cum laude</b><span>PhD, Universität Hamburg</span></div>
+      </div>
+
+      <h3 class="sub-h">Positions &amp; education</h3>
       <ol class="timeline">
         <li class="step"><span class="yr">2023 – now</span><div>
-          <h3>Data Scientist in Astrophysics</h3>
-          <p>Istituto di Radioastronomia (IRA), INAF, Bologna, in the ERC Consolidator project <a href="#ulu">ULU</a> (PI F. de Gasperin). Low-frequency radio studies of galaxy clusters and groups; PI of the MeerKAT Large Programme MAGPIE.</p></div></li>
+          <h3>Postdoctoral researcher · Data Scientist in Astrophysics</h3>
+          <p>Istituto di Radioastronomia (IRA), INAF, Bologna, in the ERC Consolidator project <a href="#ulu">ULU</a> (PI F. de Gasperin). Radio studies of galaxy groups and clusters and calibration techniques at the lowest LOFAR frequencies; PI of the MeerKAT Large Programme <a href="#magpie">MAGPIE</a>.</p></div></li>
         <li class="step"><span class="yr">2022 – 2023</span><div>
           <h3>Postdoctoral researcher, Universität Hamburg</h3>
-          <p>Hamburg, Germany. Low-frequency radio studies of galaxy clusters and groups with LOFAR and eROSITA.</p></div></li>
+          <p>Hamburg, Germany. Calibration and analysis of LOFAR observations at 54 MHz, extraction of LOFAR survey data of galaxy clusters, and particle acceleration in the intracluster medium.</p></div></li>
         <li class="step"><span class="yr">2019 – 2022</span><div>
-          <h3>PhD in Physics, Universität Hamburg</h3>
-          <p>Thesis: <em>Multi-wavelength studies of AGN feedback and non-thermal emission in galaxy clusters and groups</em>. Advisors: Marcus Brüggen and Francesco de Gasperin. Based on five first-author papers, combining eROSITA and LOFAR data with statistical methods and simulations.</p>
+          <h3>PhD in Astrophysics, Universität Hamburg · <em>magna cum laude</em></h3>
+          <p>Thesis: <em>Multi-wavelength studies of AGN feedback and non-thermal emission in galaxy clusters and groups</em>. Advisors: Marcus Brüggen and Francesco de Gasperin. AGN feedback in clusters and groups with LOFAR, JVLA, uGMRT, Chandra, XMM-Newton and eROSITA; six first-author papers in under three years.</p>
           <div class="docs">
             <a href="https://drive.google.com/file/d/13IHh1c74SinNhfhT8RvL3R9JYaTPRPAj/view?usp=sharing" target="_blank" rel="noopener">Read the thesis</a>
             <a href="https://ediss.sub.uni-hamburg.de/handle/ediss/9803" target="_blank" rel="noopener">University repository</a>
           </div></div></li>
+        <li class="step"><span class="yr">2016 – 2018</span><div>
+          <h3>MSc in Astrophysics and Cosmology, Università di Bologna</h3>
+          <p>Thesis: a radio and X-ray study of the cooling and feedback cycle in the galaxy cluster A2495. Supervisors: Myriam Gitti and Fabrizio Brighenti. The work became my first paper (ApJ, 2019).</p></div></li>
+        <li class="step"><span class="yr">2013 – 2016</span><div>
+          <h3>BSc in Astronomy, Università di Bologna</h3>
+          <p>Thesis on galaxy formation and evolution. Supervisor: Daniele Dallacasa.</p></div></li>
       </ol>
+
+      <h3 class="sub-h">Invited talks</h3>
+      <ul class="cv-list">
+        <li><span class="when">2024</span><span>Astrophysics seminar, University of Michigan, USA</span></li>
+        <li><span class="when">2023</span><span>IFPU Focus Week on dynamical complexity in astrophysics, Trieste, Italy</span></li>
+        <li><span class="when">2022</span><span>Argelander-Institut für Astronomie, Bonn, Germany</span></li>
+        <li><span class="when">2022</span><span>Multiphase AGN feeding &amp; feedback II, Sesto, Italy</span></li>
+        <li><span class="when">2021</span><span>GLOW Annual Assembly, Munich, Germany</span></li>
+        <li><span class="when">2021</span><span>Astrophysics seminar, University of Helsinki, Finland</span></li>
+        <li><span class="when">2021</span><span>Harvard-Smithsonian Center for Astrophysics, Cambridge, MA, USA</span></li>
+        <li><span class="when">2021</span><span>Astrophysics seminar, Università di Bologna, Italy</span></li>
+      </ul>
+      <p class="cv-note">More than 15 contributed talks at international conferences, workshops and collaboration meetings, including the European Astronomical Society annual meetings, the LOFAR Family Meetings and the eROSITA consortium meetings.</p>
+
+      <div class="cv-grid">
+        <section>
+          <h3 class="sub-h">Observing time</h3>
+          <ul class="cv-list plain">
+            <li><b>PI</b>, MeerKAT Large Programme MAGPIE (2026, 132 h, UHF + L-band)</li>
+            <li><b>PI</b>, MeerKAT pilot on galaxy groups (2024, 16 h, UHF + L-band)</li>
+            <li>Co-I on 3 Chandra, 3 XMM-Newton, 3 uGMRT, 2 LOFAR and 1 MeerKAT accepted proposals</li>
+            <li>Member of 3 LOFAR2.0 Large Programme proposals</li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="sub-h">Service to the community</h3>
+          <ul class="cv-list plain">
+            <li>Referee for Astronomy &amp; Astrophysics and The Astrophysical Journal</li>
+            <li>Reviewer of uGMRT and CFHT observing proposals</li>
+            <li>Member of the LOFAR2.0 LBA commissioning team</li>
+            <li>Co-organiser of the workshop <em>Astronomical Intelligence: Integrating LLMs into Astrophysical Workflows</em></li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="sub-h">Supervision &amp; teaching</h3>
+          <ul class="cv-list plain">
+            <li>Co-supervisor of an MSc thesis in Astrophysics, Università di Bologna</li>
+            <li>Teacher of computer science and Python programming at the Liceo Scientifico G. Lemaître, Rimini (since 2023)</li>
+            <li>Public outreach talks on radio astronomy</li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="sub-h">Schools &amp; training</h3>
+          <ul class="cv-list plain">
+            <li>MeerKAT workshop on polarisation in galaxy clusters (2025)</li>
+            <li>SKA Regional Centre: hands-on containerisation (2022)</li>
+            <li>Harvard University Advanced Python School (2020)</li>
+            <li>LOFAR Italian School (2019)</li>
+          </ul>
+        </section>
+      </div>
+
+      <h3 class="sub-h">Beyond research</h3>
+      <p class="cv-note">I hold a conservatory diploma in music (Istituto Musicale G. Lettimi, Rimini) and I am a long-time volleyball player. Languages: Italian (native), English (C1–C2).</p>
+
       <a class="back" href="#">← Back</a>
       <button class="close" type="button" aria-label="Close"></button>
     </article>
