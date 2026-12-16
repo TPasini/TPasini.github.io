@@ -945,7 +945,7 @@ body.is-article-visible #main{display:block}
 
   /* ---------- Panels (Dimension-style) ---------- */
   const arts=[...document.querySelectorAll('#main > article')];
-  let current=null;
+  let current=null, pushed=false;
   function show(id, target){
     const a=arts.find(x=>x.id===id);
     if(!a){ hide(); return; }
@@ -960,20 +960,37 @@ body.is-article-visible #main{display:block}
     if(current){ current.classList.remove('active','shown'); current=null; }
     document.body.classList.remove('is-article-visible');
   }
-  function route(){
+  function openFromHash(){
     const id=decodeURIComponent(location.hash.slice(1));
     if(!id){ hide(); return; }
     const el=document.getElementById(id);
-    if(!el){ hide(); return; }
-    const a=el.closest('#main > article');
-    if(a) show(a.id, el); else hide();
+    const a=el && el.closest('#main > article');
+    if(a){ show(a.id, el); pushed=false; history.replaceState(null, '', location.pathname+location.search); }
+    else hide();
   }
-  function close(){ if(location.hash){ history.pushState('', document.title, location.pathname+location.search); } hide(); }
-  window.addEventListener('hashchange', route);
-  document.querySelectorAll('#main .close, #main .back').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); close(); }));
+  function close(){ hide(); if(pushed){ pushed=false; history.back(); } }
+  // in-page links (#section): open the panel without putting the hash in the address bar
+  document.addEventListener('click', e=>{
+    const l=e.target.closest('a[href^="#"]');
+    if(!l) return;
+    const id=decodeURIComponent(l.getAttribute('href').slice(1));
+    if(!id){ e.preventDefault(); close(); return; }
+    const el=document.getElementById(id); const a=el && el.closest('#main > article');
+    if(!a) return;
+    e.preventDefault();
+    if(pushed){ history.replaceState({panel:a.id, target:id}, '', location.pathname+location.search); }
+    else { history.pushState({panel:a.id, target:id}, '', location.pathname+location.search); pushed=true; }
+    show(a.id, el);
+  });
+  window.addEventListener('popstate', e=>{
+    const s=e.state;
+    if(s && s.panel){ pushed=true; show(s.panel, document.getElementById(s.target)); } else { pushed=false; hide(); }
+  });
+  window.addEventListener('hashchange', openFromHash);
+  document.querySelectorAll('#main .close, #main .back').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); close(); }));
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && current) close(); });
   document.getElementById('wrapper').addEventListener('click', e=>{ if(current && !e.target.closest('#main > article') && !e.target.closest('a,button')) close(); });
-  route();
+  openFromHash();
 })();
 </script>
 </body>
