@@ -414,6 +414,14 @@ body.is-article-visible #main{display:block}
 .cv-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px}
 .cv-grid section{min-width:0}
 @media (max-width: 760px){ .cv-grid{grid-template-columns:minmax(0,1fr)} .cv-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .cv-stats div:nth-child(3){padding-left:0; border-left:0} .cv-stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)} }
+
+/* fill text lines inside panels */
+#main .prose, #main .lede, #main .hero-text, #main .hero-text .lede, #main .theme-text, #main .ulu-text, #main .cv-note{max-width:none}
+#main p, #main li{text-wrap:pretty}
+#main .intro-cols{grid-template-columns:minmax(0,1fr); gap:1em}
+#main .collabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#main .collab p{font-size:.98rem}
+@media (max-width: 760px){ #main .collabs{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
 <body>
